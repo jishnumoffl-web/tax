@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle } from "lucide-react";
 
 const About = () => {
   return (
@@ -41,7 +41,7 @@ const About = () => {
 
           {/* Text Content */}
           <div>
-            <p className="text-gray-500 text-lg leading-relaxed mb-10">
+            <p className="text-gray-500 text-lg leading-relaxed mb-8">
               Taxzim provides professional GST registration, tax filing,
               accounting, and bookkeeping services for businesses and
               entrepreneurs. Our experienced team ensures compliance, accuracy,
@@ -49,14 +49,15 @@ const About = () => {
               with confidence.
             </p>
 
-            <div className="space-y-7">
-              <ProgressBar label="GST Filing & Compliance" percentage={95} />
-
-              <ProgressBar label="Accounting & Bookkeeping" percentage={90} />
-
-              <ProgressBar label="Tax Consultancy & Advisory" percentage={92} />
+            {/* Highlights */}
+            <div className="space-y-4">
+              <Highlight text="Expert GST & Tax Professionals" />
+              <Highlight text="Accurate & Timely Filing" />
+              <Highlight text="End-to-End Business Support" />
+              <Highlight text="Affordable & Transparent Pricing" />
             </div>
 
+            {/* CTA */}
             <button className="mt-10 bg-[#1d3d2f] text-white px-8 py-4 rounded-full flex items-center gap-2 hover:bg-[#2a5542] transition-colors">
               Learn More
               <ArrowUpRight size={20} className="text-[#a3ff12]" />
@@ -76,21 +77,12 @@ const About = () => {
   );
 };
 
-/* Progress Bar */
-const ProgressBar = ({ label, percentage }) => {
+/* Highlight Item */
+const Highlight = ({ text }) => {
   return (
-    <div>
-      <div className="flex justify-between mb-2 text-sm font-semibold">
-        <span>{label}</span>
-        <span>{percentage}%</span>
-      </div>
-
-      <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-        <div
-          className="h-full bg-[#1d3d2f]"
-          style={{ width: `${percentage}%` }}
-        ></div>
-      </div>
+    <div className="flex items-center gap-3">
+      <CheckCircle className="text-[#1d3d2f]" size={20} />
+      <span className="text-gray-700 font-medium">{text}</span>
     </div>
   );
 };
