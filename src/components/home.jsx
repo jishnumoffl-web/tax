@@ -28,7 +28,7 @@ const HeroSection = () => {
             </div>
 
             <span className="text-sm font-semibold uppercase tracking-wider text-gray-700">
-              GST • Accounting • Tax Consultancy
+              Accounting • Taxation • Auditing
             </span>
           </div>
 
